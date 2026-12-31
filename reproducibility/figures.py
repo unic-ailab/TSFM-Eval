@@ -66,11 +66,11 @@ def trace_points(series):
 
 def datasets_figure(series, destination):
     labels = [
-        ("EdgeTraffic", "Vehicle count", "Elapsed minutes", 60),
-        ("MixGridCY", "Load", "Day index", 24),
-        ("MixGridPL", "Load", "Day index", 24),
-        ("pv_energy", "Generation", "Day index", 24),
-        ("SPY", "Closing price", "Trading observation", 1),
+        ("EdgeTraffic", "Mean vehicle count", "Elapsed minutes", 60),
+        ("MixGridCY", "Generation", "Day index", 24),
+        ("MixGridPL", "Generation", "Day index", 24),
+        ("pv_energy", "Modeled generation", "Day index", 24),
+        ("SPY", "Adjusted closing price", "Trading observation", 1),
         (NAB, "Temperature", "Nominal day index", 288),
     ]
     fig, axes = plt.subplots(3, 2, figsize=(8.2, 5.7), layout="constrained")

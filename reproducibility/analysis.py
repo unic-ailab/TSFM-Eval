@@ -20,11 +20,11 @@ NAMES = {
 def design(s, series):
     # Units, target descriptions, checkpoint names and sizes are study metadata.
     info = {
-        "EdgeTraffic": ("1 s", "Vehicle counts at road intersection"),
-        "MixGridCY": ("1 h", "Electricity demand in Cyprus"),
-        "MixGridPL": ("1 h", "Electricity demand in Poland"),
-        "pv_energy": ("1 h", "Photovoltaic energy production"),
-        "SPY": ("1 trading day", "SPDR S&P 500 ETF closing price"),
+        "EdgeTraffic": ("1 s", "Mean vehicle count per frame"),
+        "MixGridCY": ("1 h", "Electricity generation in Cyprus"),
+        "MixGridPL": ("1 h", "Electricity generation in Poland"),
+        "pv_energy": ("1 h", "Modeled photovoltaic generation"),
+        "SPY": ("1 trading day", "SPY adjusted closing price"),
         NAB: ("5 min (nominal)", "Machine temperature"),
     }
     datasets = pd.DataFrame(
