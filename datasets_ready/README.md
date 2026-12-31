@@ -13,10 +13,10 @@ These are the six CSV files read by the benchmark. Each file has a time column a
 
 ## How to read the series
 
-- **EdgeTraffic.** The input contains per-second mean vehicle counts, so fractional values are expected. Averaging frame counts by second and linearly interpolating 69 missing seconds reproduces the first 7,201 rows of this file from the [public trial](https://github.com/unic-ailab/EdgeTraffic/blob/644906cda8c61611e9bd02795992bed9288109ec/dataset/v100_yolov8x_live_001/data.csv). That trial ends 277 seconds before the prepared series ends.
-- **MixGridCY and MixGridPL.** The hourly series use the `total` field of the source energy mix files with UTC timestamps. The Cyprus series contains 24 missing hours filled by linear interpolation. The Polish series has a complete hourly index.
-- **PV Energy.** Each value is the sum of the modeled `energy` field across three inverters for one hour. The benchmark uses the first 2,351 hours.
-- **SPY.** Each row represents one trading day in the saved `close` series from 1 February 1993 through 25 February 2026. Preserve this snapshot when comparing with the saved forecasts.
+- **EdgeTraffic.** Each observation is the mean vehicle count per frame over one second, so fractional values are expected. Averaging frame counts by second and linearly interpolating 69 missing seconds reproduces the first 7,201 rows of this file from the [public trial](https://github.com/unic-ailab/EdgeTraffic/blob/644906cda8c61611e9bd02795992bed9288109ec/dataset/v100_yolov8x_live_001/data.csv). That trial ends 277 seconds before the prepared series ends.
+- **MixGridCY and MixGridPL.** The hourly series represent total electricity generation in Cyprus and Poland, respectively. They use the `total` field of the source energy mix files with UTC timestamps. The Cyprus series contains 24 missing hours filled by linear interpolation. The Polish series has a complete hourly index.
+- **PV Energy.** Each hourly value represents modeled photovoltaic generation, summed across the `energy` fields of three inverters. The benchmark uses the first 2,351 hours.
+- **SPY.** The `close` column contains the adjusted closing price of the SPDR S&P 500 ETF on each trading day from 1 February 1993 through 25 February 2026. Preserve this snapshot when comparing with the saved forecasts.
 - **NAB Temperature.** The original observation order is retained, including the backward change in timestamps. One step nominally represents five minutes.
 
 Interpolation preceded the rolling-origin evaluation. For some EdgeTraffic and MixGridCY windows, an interpolated history value depends on a reading from the forecast horizon. A strict real-time evaluation would require a separate treatment of these gaps.
