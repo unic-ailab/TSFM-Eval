@@ -15,7 +15,7 @@ The six [prepared CSV files](datasets_ready/) contain the original timestamps or
 
 Download **TSFM-Eval-complete.zip** from [GitHub Releases](https://github.com/unic-ailab/TSFM-Eval/releases) and extract it. It includes the notebook, scripts, prepared datasets and all six compressed Parquet files in `data/` (689 MB of forecasts). If you already cloned the repository, copy the extracted `data/` folder next to `jupyter_code.ipynb`.
 
-The [original ADBIS benchmark](https://github.com/unic-ailab/TSFM-Eval/tree/809480c0d2830a4b5939c969806bc82a47645f83) remains available at its original commit. The journal analysis ignores the older `forecast_results.parquet` sample.
+The original ADBIS benchmark remains available at its [original commit](https://github.com/unic-ailab/TSFM-Eval/tree/809480c0d2830a4b5939c969806bc82a47645f83).
 
 | File | Forecast rows |
 | --- | ---: |
