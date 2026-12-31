@@ -1,0 +1,127 @@
+{
+  "source": {
+    "filename": "all_models_results_cpu_matched.db",
+    "bytes": 10428669952,
+    "sha256": "4a2d033861425ee4f4ca5fa477465e6b19da4c583503040c630636914a84e603",
+    "table": "results",
+    "ddl": "schema.sql"
+  },
+  "format": "Parquet",
+  "compression": "ZSTD",
+  "compression_level": 12,
+  "columns": 31,
+  "type_mapping": {
+    "REAL": "float64",
+    "INTEGER": "int64",
+    "TEXT": "utf8"
+  },
+  "rows": 26053728,
+  "parquet_bytes": 689128345,
+  "files": [
+    {
+      "dataset": "EdgeTraffic",
+      "file": "EdgeTraffic.parquet",
+      "rows": 2144960,
+      "bytes": 54475102,
+      "sha256": "5ca3ab90c0f1ba58494ccb4fea8d5a714ee4c745b6e5e5273daf0c8cecff09a1"
+    },
+    {
+      "dataset": "MixGridCY",
+      "file": "MixGridCY.parquet",
+      "rows": 7620480,
+      "bytes": 199275862,
+      "sha256": "4bac4b3d66aab5346addb3ccaacbcfbc17b94739e53e70693bd2a790f0d163f3"
+    },
+    {
+      "dataset": "MixGridPL",
+      "file": "MixGridPL.parquet",
+      "rows": 4406016,
+      "bytes": 117134614,
+      "sha256": "fa268ec4f083a6a0dbcae2ecaaafdc134db5236e4cd0153e4eaa39ab567636cb"
+    },
+    {
+      "dataset": "SPY",
+      "file": "SPY.parquet",
+      "rows": 3002272,
+      "bytes": 95086308,
+      "sha256": "35869baf4c588de1941dee56fac570d6a00682046fdfd6fb9fd1bf382df5a474"
+    },
+    {
+      "dataset": "nab_machine_temperature",
+      "file": "nab_machine_temperature.parquet",
+      "rows": 8178816,
+      "bytes": 208991576,
+      "sha256": "8ae4fc224a4ccea7be0b89d9676fb24d7d1a882dab497df64044113ae9006840"
+    },
+    {
+      "dataset": "pv_energy",
+      "file": "pv_energy.parquet",
+      "rows": 701184,
+      "bytes": 14164883,
+      "sha256": "f368771bea201191a9097f7c256e9707e120c0c49e16142884d9feb173d83198"
+    }
+  ],
+  "auxiliary": [
+    {
+      "file": "fit_orders.csv.gz",
+      "bytes": 318790,
+      "sha256": "89775f4a08b5717e346c564b48c74779a3d74cfa4f2df0753efb295b45492a25"
+    }
+  ],
+  "prepared_series": [
+    {
+      "dataset": "EdgeTraffic",
+      "file": "cars_ready.csv",
+      "time": "timestamp",
+      "target": "results",
+      "rows": 7478,
+      "bytes": 252499,
+      "sha256": "7b47f316929e25eacaa5c9aa00fcb0a0553da7d9751ba513de5c5f21b617d867"
+    },
+    {
+      "dataset": "MixGridCY",
+      "file": "mix_grid_cy_ready.csv",
+      "time": "timestamp",
+      "target": "grid_energy_cy",
+      "rows": 21143,
+      "bytes": 676907,
+      "sha256": "50140d758f0a154ac88b9c0e98e5461c6ae10b2af833ca2be436b5a69d8460ad"
+    },
+    {
+      "dataset": "MixGridPL",
+      "file": "mix_grid_pl_ready.csv",
+      "time": "timestamp",
+      "target": "grid_energy_pl",
+      "rows": 12407,
+      "bytes": 451352,
+      "sha256": "34c5a696e252f6cb1bda6dc3a18c792ce5966a3e639d3beb96ea8f0859c5960a"
+    },
+    {
+      "dataset": "pv_energy",
+      "file": "pv_energy_ready.csv",
+      "time": "timestamp",
+      "target": "pv_energy",
+      "rows": 2351,
+      "bytes": 69736,
+      "sha256": "9df38e9ae64bd89123fd5013080487cddfdf65efbd3909bbd423982e5da73b49"
+    },
+    {
+      "dataset": "SPY",
+      "file": "spy_ready.csv",
+      "time": "date",
+      "target": "close",
+      "rows": 8324,
+      "bytes": 242317,
+      "sha256": "e46241ab20783f90d3b3750e2189962d2ad3a6bf7eac86eb44b4a24f277a0f3c"
+    },
+    {
+      "dataset": "nab_machine_temperature",
+      "file": "machine_temperature_system_failure.csv",
+      "time": "timestamp",
+      "target": "value",
+      "rows": 22695,
+      "bytes": 732223,
+      "sha256": "92bf5b87fc7f9bba8ca0b7ec63ccaac8cb4a1371a258e8c29a10ae9c018d82a4"
+    }
+  ]
+}
