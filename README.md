@@ -1,135 +1,82 @@
 # TSFM-Eval
 
-This repository contains the benchmark dataset `forecast_results.parquet`, generated for the experiments and evaluation presented in our paper:
+**Benchmarking Point Accuracy, Prediction Interval Quality, and Forecast Latency in Zero-Shot Time Series Foundation Models**<br>
+Panagiotis Michael, Moysis Symeonides and Demetris Trihinas
 
-> **Evaluating Accuracy, Calibration, and Efficiency in Zero-Shot Time Series Foundation Models**
+[Analysis notebook](jupyter_code.ipynb) · [Figures and tables](reproducibility/figures_and_tables.pdf) · [Supplement S1](Supplement_S1.pdf)
 
-accepted by Advances in Databases and Information Systems (ADBIS) 2026. To cite the paper you can use the `adbis2026_paper.bib` file located [here](https://github.com/unic-ailab/TSFM-Eval/blob/main/adbis2026-paper.bib).
+The benchmark compares nine zero-shot time series foundation models, PatchTST and six statistical baselines. Each of six series has seven fixed-context settings, seven fixed-horizon settings and nine mixed settings. Across all models, the 138 settings cover 1,691,184 model–window evaluations and 26,053,728 individual predictions.
 
-The repository also includes the Jupyter notebook (`jupyter_code.ipynb`) used to reproduce the plots and aggregation analyses presented in the paper. Additionally, aggregation tables and additional analyses can be derived directly from the released dataset to validate the findings reported in the paper or support further exploratory analysis.
+## Prepared datasets
 
-Below you will find the benchmark characteristics, evaluation setup, and dataset schema.
+The six [prepared CSV files](datasets_ready/) contain the original timestamps or trading dates and the single target used for each experiment. They are ready to use independently of the forecast archive. Keep the saved row order, including repeated timestamps in NAB Temperature. See the [preparation notes](datasets_ready/README.md) for the time grid and handling of missing observations.
 
-# Evaluated Models
+## Reproduce the results
 
-## Statistical Baselines
+Download **TSFM-Eval-complete.zip** from [GitHub Releases](https://github.com/unic-ailab/TSFM-Eval/releases) and extract it. It includes the notebook, scripts, prepared datasets and all six compressed Parquet files in `data/` (689 MB of forecasts). If you already cloned the repository, copy the extracted `data/` folder next to `jupyter_code.ipynb`.
 
-- ARIMA
-- Running Average (RA)
-- Random Walk with Drift (RWD)
+The [original ADBIS benchmark](https://github.com/unic-ailab/TSFM-Eval/tree/809480c0d2830a4b5939c969806bc82a47645f83) remains available at its original commit. The journal analysis ignores the older `forecast_results.parquet` sample.
 
-## Supervised Deep Learning
+| File | Forecast rows |
+| --- | ---: |
+| `EdgeTraffic.parquet` | 2,144,960 |
+| `MixGridCY.parquet` | 7,620,480 |
+| `MixGridPL.parquet` | 4,406,016 |
+| `SPY.parquet` | 3,002,272 |
+| `nab_machine_temperature.parquet` | 8,178,816 |
+| `pv_energy.parquet` | 701,184 |
 
-- PatchTST
+From the repository root, use a Python 3.11–3.13 environment and choose **Run All** in the notebook.
 
-## Time Series Foundation Models (TSFMs)
-
-- Chronos-2
-- TiRex
-- Moirai-2.0
-- Sundial
-- TimesFM
-- Toto
-
-
-# Evaluation Datasets
-
-## EdgeTraffic
-
-Discrete high-frequency traffic counts collected from a road intersection in Iași, Romania. The dataset is highly volatile, integer-valued, and strongly periodic, making it suitable for evaluating high-frequency forecasting robustness.
-
-## MixGridPL
-
-Continuous electricity load measurements from the Polish national power grid, also utilized in the [GreenAnalyzer-Project](https://github.com/UCY-LINC-LAB/GreenAnalyzer-Project). The dataset exhibits strong seasonality, long-range temporal dependencies, and smooth continuous dynamics.
-
-## SPY
-
-Daily closing prices of the SPDR S&P 500 ETF. The series is stochastic and non-stationary, exhibiting long-term trends and short-term volatility.
-
-
-# Experimental Scenarios
-
-## Fixed Context (FixedC)
-
-A fixed historical context length is used while varying the forecast horizon. This scenario evaluates long-range forecasting behavior, calibration degradation at increasing horizons, and inference latency scaling.
-
-## Fixed Horizon (FixedH)
-
-A fixed prediction horizon is used while varying the historical context length. This setup is designed to study context sensitivity, long-context reasoning, and context saturation effects.
-
-
-# Evaluation Metrics
-
-## sMAPE
-
-Symmetric Mean Absolute Percentage Error (sMAPE) is used for point forecast evaluation. The metric is scale-independent, symmetric, and robust across heterogeneous datasets.
-
-## ICE
-
-Interval Coverage Error (ICE) evaluates probabilistic calibration by measuring the deviation between empirical and nominal interval coverage. For the benchmark's 80% prediction intervals, the ideal ICE value is 0, with lower values indicating better calibration.
-
-## IMAE
-
-Interval Mean Absolute Error (IMAE) measures the magnitude of interval violations. The metric is zero when all observations fall inside the prediction interval and increases proportionally to the severity of violations.
-
-While ICE measures how often intervals fail, IMAE measures how severe those failures are.
-
-**Note:** For additional metric clarifications and methodological details, please refer to the paper.
-
-# Dataset Schema
-
-| Column | Description |
-|---|---|
-| `dataset_name (category)` | Name of evaluated dataset |
-| `model_name (category)` | Forecasting model |
-| `context_length (int32)` | Historical context window size |
-| `horizon_length (int32)` | Forecast horizon length |
-| `data_scenario (category)` | Experimental scenario (`FixedC`, `FixedH`) |
-| `window_idx (int32)` | Sequential ID of the rolling evaluation window. Groups all step-ahead forecasts generated from a single historical context block |
-| `horizon_idx (int32)` | Absolute index of the target time step in the source dataset. Maps the prediction directly to its corresponding ground-truth value (`target_true`) |
-| `target_true (float32)` | Ground-truth target value |
-| `p50 (float32)` | Median forecast (50th percentile) |
-| `p10 (float32)` | Lower quantile forecast (10th percentile) |
-| `p90 (float32)` | Upper quantile forecast (90th percentile) |
-| `fit_wall_time (float32)` | Model fitting/training wall-clock time (seconds) |
-| `predict_wall_time (float32)` | Inference wall-clock time (seconds) |
-| `sape (float32)` | Symmetric Absolute Percentage Error contribution (designated for sMAPE metric) |
-| `interval_violation (bool)` | Boolean indicator for interval violation (designated for ICE metric) |
-| `interval_absolute_error (float32)` | Magnitude of interval violation (designated for IMAE metric) |
-| `interval_width (float32)` | Width of prediction interval |
-| `residual (float32)` | Forecast residual |
-| `absolute_error (float32)` | Absolute point forecast error |
-
-In addition to the metrics presented in the paper, the released dataset includes several complementary derived features intended to support downstream exploratory analysis. Specifically:
-
-- `interval_width` enables prediction interval sharpness analysis
-- `residual` captures signed forecasting bias
-- `absolute_error` facilitates fine-grained point forecasting diagnostics
-
-# Code Execution Instructions
-
-## Clone the repository
-
-```bash
-git clone https://github.com/unic-ailab/TSFM-Eval.git
-```
-
-## Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-## Open the `jupyter_code.ipynb` notebook file
-
-```bash
+```sh
+python -m pip install -r requirements.txt
 jupyter notebook jupyter_code.ipynb
 ```
 
-## Reproduce Plots
+Alternatively, run the same analysis from the terminal.
 
-To reproduce the plots, please execute the notebook cells in order, from top to bottom.
+```sh
+python -m reproducibility
+```
 
-# License
+For an external data folder, set `data_dir` in the first notebook cell or run `python -m reproducibility --data /path/to/forecasts`. The default search order is `data/`, a sibling directory named `TSFM-Eval-parquet/`, then the repository root. The [loader](reproducibility/extract.py) verifies the files against the [SHA-256 manifest](reproducibility/inputs/manifest.json) and reads them with DuckDB. No SQLite database, GPU, cloud access or model downloads are required for the analysis.
 
-This repository is released under the Apache License 2.0.
+The verification run used Python 3.13.5, DuckDB 2.0.1, NumPy 2.5.2, pandas 3.0.5 and Matplotlib 3.11.1.
+
+## Outputs
+
+Every run writes to `reproduced/`. The [notebook](jupyter_code.ipynb) displays the tables and figure previews. The [paper exhibits](reproducibility/figures_and_tables.pdf) and [original supplement](Supplement_S1.pdf) are included for visual comparison.
+
+| Output | Contents |
+| --- | --- |
+| `tables/` | Tables 1–13 and A1–A5 as numbered CSV files, retaining analysis precision |
+| `figures/` | Figures 1–14 as vector PDFs and PNG previews |
+| `analysis/` | Configuration and pooled results, scenario breakdowns, ties, forecast examples, order counts, model comparisons and timing frontiers |
+| `robustness.json` | Paired NAB Temperature block bootstrap with 10,000 replicates per block length and TimesFM 3 comparisons at shared origins |
+| `Supplement_S1.pdf` | Both fixed sweeps and the setting leaders for each series, 18 pages |
+| `checks.json` | Comparison with the archived summaries and selected counts from the paper |
+
+The [validation code](reproducibility/workflow.py) reads `scores.csv`, `pooled.csv`, `autoarima_orders.csv` and `robustness.json` in `reproducibility/` only after computing the results. It checks identifiers and counts exactly and allows small differences in floating-point sums. The notebook and the command-line run use the same [analysis](reproducibility/analysis.py), [robustness](reproducibility/robustness.py), [figure](reproducibility/figures.py) and [supplement](reproducibility/supplement.py) code.
+
+### Scope and supporting inputs
+
+This reproduces the analysis of the saved forecasts and timings. It does not retrain the models, regenerate the predictions or benchmark hardware. Series descriptions, checkpoint identifiers and model sizes are study metadata. Table layouts and plotting fonts can differ from the typeset paper.
+
+The [prepared series](datasets_ready/) supply the 627 observations outside the forecast targets for Figure 1. The loader checks all scored observations against the saved targets. [fit_orders.csv.gz](reproducibility/inputs/fit_orders.csv.gz) records the selected AutoARIMA order for each of 105,699 fits. Table A4 matches these records to forecast windows by series, scenario, configured context, horizon and window index.
+
+## Read the results
+
+A setting consists of a dataset, scenario, configured context `context` and forecast horizon `horizon`. Lengths are in observation steps. The observed history is `input_length = context + horizon`, stored as `context_length` in the Parquet files. The same lengths in two scenarios count as separate settings.
+
+- **Point accuracy.** `smape` is a percentage. Lower is better.
+- **Intervals.** Order the two endpoints before scoring. `crossed` counts original crossings. Coverage and ICE are fractions. ICE is the absolute difference between empirical coverage and 0.80. IMAE averages the distance to the interval over all targets, including zero for covered targets. The 80% interval score is mean width plus ten times IMAE.
+- **Pooling.** Weight each setting by its forecast count `n`. Compute pooled coverage before taking the absolute deviation. The notebook also gives every setting equal weight as a sensitivity check.
+- **Timing.** Each window counts once. Fit, prediction and total times in the CSV are in milliseconds. Total latency includes fitting for PatchTST and the statistical models. The p50 and p90 columns summarize per-window times. The recorded times reflect the original runs and their respective warm-up and timing procedures.
+
+[Tables 1–3](reproducibility/figures_and_tables.pdf#page=15) list dataset characteristics, the evaluation grid and checkpoint identifiers. The source series are [EdgeTraffic](https://github.com/unic-ailab/EdgeTraffic), [MixGridPL][pl], [MixGridCY][cy], [PV Energy][pv], [SPY](https://finance.yahoo.com/quote/SPY/history/) and [NAB Temperature](https://github.com/numenta/NAB/blob/master/data/realKnownCause/machine_temperature_system_failure.csv).
+
+The repository code uses the [Apache 2.0 license](https://github.com/unic-ailab/TSFM-Eval/blob/main/LICENSE). Source datasets retain their respective terms.
+
+[pl]: https://github.com/UCY-LINC-LAB/GreenAnalyzer-Project/blob/main/Analysis%20%26%20Datasets/energy_mix_prediction/EnergyMix_PL_historical_estimated.csv
+[cy]: https://github.com/UCY-LINC-LAB/GreenAnalyzer-Project/blob/main/Analysis%20%26%20Datasets/energy_mix_prediction/EnergyMix_CY_historical_estimated_01-01-2022_30-05-2024.csv
+[pv]: https://github.com/UCY-LINC-LAB/GreenAnalyzer-Project/blob/main/Analysis%20%26%20Datasets/pv_panels_energy_production/csvs/math_model_all_inverters_03.11.2023-25.06.2024.csv
